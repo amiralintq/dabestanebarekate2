@@ -1,0 +1,7 @@
+/staticfiles/
+/files/
+*/migrations/0001_initial.py
+/.venv/
+*/migrations/
+*/migrations/*
+/.idea/jsLibraryMappings.xml
