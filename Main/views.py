@@ -1,3 +1,4 @@
+from django.template.context_processors import request
 from django.views.generic import TemplateView
 from django.shortcuts import render
 from .models import *
@@ -22,10 +23,12 @@ def category(request):
     context = {'page': page}
     return render(request, 'category.html', context)
 
-def activityview(request):
-    page = Pages.objects.all()
+def activityview(request, id):
+    page = Activities.objects.get(id=id)
     context = {'page': page}
     return render(request, 'single-standard.html', context)
+
+
 
 
 
@@ -60,5 +63,57 @@ def index(request):
         'promote_activity_data': promote_data,
     }
    return render(request, 'index.html', context)
+
+
+def category(request):
+
+   activity_data = []
+   all_activity = Activities.objects.all().order_by('-created_at')[:9]
+
+   for activity in all_activity:
+       activity_data.append({
+           'id': activity.id,
+           'title': activity.title,
+           'cover': activity.cover.url,
+           'category': activity.category.title,
+           'created_at': activity.created_at.date(),
+       })
+
+
+   context = {
+        'activity_data': activity_data,
+    }
+   return render(request, 'category.html', context)
+
+
+
+def activities(request):
+
+   activity_data = []
+   all_activity = Activities.objects.all().order_by('-created_at')[:9]
+
+   for activity in all_activity:
+       activity_data.append({
+           'id': activity.id,
+           'title': activity.title,
+           'cover': activity.cover.url,
+           'category': activity.category.title,
+           'created_at': activity.created_at.date(),
+       })
+
+
+   context = {
+        'activity_data': activity_data,
+    }
+   return render(request, 'single-standard.html', context)
+
+
+
+
+
+
+
+
+
 
 

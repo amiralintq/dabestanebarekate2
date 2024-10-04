@@ -26,12 +26,13 @@ class UserProfile(models.Model):
         verbose_name_plural = 'کاربر ها'
 
     def __str__(self):
-        return self.user.last_name
+        return self.user.first_name + ' ' + self.user.last_name
 
 class Activities(models.Model):
     title = models.CharField(max_length=128)
     cover = models.FileField(upload_to="files/images/", null=False, blank=False,
                              validators=[validate_file_extension])
+    description
     created_at = jmodels.jDateTimeField(auto_now_add=True)
     category = models.ForeignKey('Category', on_delete=models.CASCADE, null=True, blank=True)
     auther = models.ForeignKey(UserProfile, on_delete=models.CASCADE, null=False, blank=False)
