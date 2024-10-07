@@ -9,13 +9,13 @@ def index(request):
     return render(request, 'index.html', context)
 
 def about(request):
-    page = Pages.objects.all()
-    context = {'page': page}
+    About = Aboutus.objects.all()
+    context = {'about': About}
     return render(request, 'page-about.html', context)
 
 def contact(request):
-    page = Pages.objects.all()
-    context = {'page': page}
+    page = Contact.objects.all()
+    context = {'contact': Contact}
     return render(request, 'page-contact.html', context)
 
 def category(request):
@@ -43,7 +43,7 @@ def index(request):
        activity_data.append({
            'id': activity.id,
            'title': activity.title,
-           'cover': activity.cover.url,
+           'cover': activity.cover.all(),
            'category': activity.category.title,
            'created_at': activity.created_at.date(),
        })
@@ -54,7 +54,7 @@ def index(request):
            'category': promote_activity.category.title,
            'title': promote_activity.title,
            'created_at': promote_activity.created_at.date(),
-           'cover': promote_activity.cover.url if promote_activity.cover else None,
+           'cover': promote_activity.cover ,
 
        })
 
@@ -99,6 +99,7 @@ def activities(request):
            'cover': activity.cover.url,
            'category': activity.category.title,
            'created_at': activity.created_at.date(),
+
        })
 
 

@@ -17,7 +17,6 @@ class ActivityAdmin(admin.ModelAdmin):
 
         zaman = obj.created_at.date()
 
-
         return format_html(str(zaman).replace("-", "/"))
 
 
@@ -26,5 +25,10 @@ admin.site.register(Activities, ActivityAdmin)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ['title', 'cover']
 admin.site.register(Category, CategoryAdmin)
+admin.site.register(CoverGallery)
+admin.site.register(VideoGallery)
+admin.site.register(Contact)
+#admin.site.register()
+
 
 

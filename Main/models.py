@@ -1,3 +1,4 @@
+from ckeditor.fields import RichTextField
 from django.contrib.auth.models import User
 from django_jalali.db import models as jmodels
 import datetime
@@ -14,8 +15,24 @@ def validate_file_extension(value):
     if not ext.lower() in valid_extension:
         raise ValidationError('unsupported file extension')
 
+def validate_video_extension(value):
+    import os
+    from django.core.exceptions import ValidationError
+    ext = os.path.splitext(value.name)[1]
+    valid_extension = ['.MOV','.avi','.mp4','.webm','.mkv']
+    if not ext.lower() in valid_extension:
+        raise ValidationError('unsupported file extension')
+
 class Pages(models.Model):
     pass
+
+class CoverGallery(models.Model):
+    title = models.CharField(max_length=100)
+    image = models.FileField(upload_to='files/covergallery', validators=[validate_file_extension])
+
+class VideoGallery(models.Model):
+    title = models.CharField(max_length=100)
+    video = models.FileField(upload_to='files/videogallery', validators=[validate_video_extension])
 
 
 class UserProfile(models.Model):
@@ -30,9 +47,9 @@ class UserProfile(models.Model):
 
 class Activities(models.Model):
     title = models.CharField(max_length=128)
-    cover = models.FileField(upload_to="files/images/", null=False, blank=False,
-                             validators=[validate_file_extension])
-    description
+    cover = models.ManyToManyField(CoverGallery)
+    video = models.ManyToManyField(VideoGallery)
+    content = RichTextField(null=True, blank=True)
     created_at = jmodels.jDateTimeField(auto_now_add=True)
     category = models.ForeignKey('Category', on_delete=models.CASCADE, null=True, blank=True)
     auther = models.ForeignKey(UserProfile, on_delete=models.CASCADE, null=False, blank=False)
@@ -43,6 +60,26 @@ class Activities(models.Model):
 
     def __str__(self):
         return self.title
+
+class Aboutus(models.Model):
+    title = models.CharField(max_length=128)
+    cover = models.FileField(upload_to='files/aboutus', validators=[validate_file_extension])
+    description = models.TextField(max_length=1024, null=True, blank=True)
+    short_description = models.TextField(max_length=512, null=True, blank=True)
+    image_gallery = models.ManyToManyField(CoverGallery)
+    bale = models.CharField(max_length=512, null=True, blank=True)
+    sruosh = models.CharField(max_length=512, null=True, blank=True)
+    eitaa = models.CharField(max_length=512, null=True, blank=True)
+
+
+class Contact(models.Model):
+    title = models.CharField(max_length=128)
+    cover = models.FileField(upload_to='files/contact', validators=[validate_file_extension])
+    description = models.TextField(max_length=1024, null=True, blank=True)
+    adress = models.CharField(max_length=512, null=True, blank=True)
+    contact_informatoin = models.CharField(max_length=512, null=True, blank=True)
+
+
 
 
 

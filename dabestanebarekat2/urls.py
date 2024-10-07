@@ -23,13 +23,8 @@ from django.conf import settings
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('Main.urls')),
-]
-
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    urlpatterns += static("/contact/static/", document_root=settings.STATIC_ROOT)
-    urlpatterns += static('/category/static/', document_root=settings.STATIC_ROOT)
-    urlpatterns += static('/about/static/', document_root=settings.STATIC_ROOT)
+    path('ckeditor/', include('ckeditor_uploader.urls')),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 
 
