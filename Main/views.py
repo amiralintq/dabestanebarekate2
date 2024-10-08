@@ -3,25 +3,23 @@ from django.views.generic import TemplateView
 from django.shortcuts import render
 from .models import *
 
-def index(request):
-    page = Pages.objects.all()
-    context = {'page': page}
-    return render(request, 'index.html', context)
 
 def about(request):
-    About = Aboutus.objects.all()
+    About = Aboutus.objects.get(id=1)
     context = {'about': About}
     return render(request, 'page-about.html', context)
 
+
 def contact(request):
-    page = Contact.objects.all()
-    context = {'contact': Contact}
+    contact = Contact.objects.get(id=1)
+    context = {'contact': contact}
     return render(request, 'page-contact.html', context)
 
 def category(request):
     page = Pages.objects.all()
     context = {'page': page}
     return render(request, 'category.html', context)
+
 
 def activityview(request, id):
     page = Activities.objects.get(id=id)
@@ -38,6 +36,7 @@ def index(request):
 
    activity_data = []
    all_activity = Activities.objects.all().order_by('-created_at')[:9]
+   aboutus = Aboutus.objects.get(id=1)
 
    for activity in all_activity:
        activity_data.append({
@@ -59,6 +58,7 @@ def index(request):
        })
 
    context = {
+        'about': aboutus,
         'activity_data': activity_data,
         'promote_activity_data': promote_data,
     }
@@ -74,7 +74,7 @@ def category(request):
        activity_data.append({
            'id': activity.id,
            'title': activity.title,
-           'cover': activity.cover.url,
+           'cover': activity.cover,
            'category': activity.category.title,
            'created_at': activity.created_at.date(),
        })
@@ -107,6 +107,7 @@ def activities(request):
         'activity_data': activity_data,
     }
    return render(request, 'single-standard.html', context)
+
 
 
 

@@ -9,20 +9,15 @@
         <div class="row narrow">
             <div class="col-full s-content__header">
                 <h1 class="display-1 display-1--with-line-sep">{{ contact.title }}</h1>
-                <p class="lead">{{ contact.description }}</p>
+                <p class="lead">{{ contact.description|safe }}</p>
             </div>
         </div>
 
         <div class="row">
             <div class="col-full s-content__main">
                 <p>
-                <img src="{% static 'images/thumbs/contact/contact-10'}"
-                     srcset="{% static 'images/thumbs/contact/contact-2000.jpg ' %},
-                             {% static 'images/thumbs/contact/contact-1000.jpg ' %},
-                             {% static 'images/thumbs/contact/contact-500.jpg ' %}"
-                     sizes="(max-width: 2000px) 100vw, 2000px" alt="">
+                <img src="{{ contact.cover.url }}" alt="">
                 </p>
-            </div>
 
 
 
@@ -30,21 +25,14 @@
                     <div class="col-six tab-full">
                         <h4 style="text-align: right;">ادرس ما</h4>
 
-                        <p>
-                        1600 Amphitheatre Parkway<br>
-                        Mountain View, CA<br>
-                        94043 US
-                        </p>
+                        <p>{{ contact.adress|safe }}</p>
 
                     </div>
 
                     <div class="col-six tab-full">
                         <h4 style="text-align: right">اطلاعات تماس</h4>
 
-                        <p>sayhello@wordsmith.com<br>
-                        info@wordsmith.com <br>
-                        Phone: (+1) 123 456
-                        </p>
+                        <p>{{ contact.contact_informatoin|safe }}</p>
 
                     </div>
                 </div>

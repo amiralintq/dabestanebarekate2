@@ -30,9 +30,15 @@ class CoverGallery(models.Model):
     title = models.CharField(max_length=100)
     image = models.FileField(upload_to='files/covergallery', validators=[validate_file_extension])
 
+    def __str__(self):
+        return self.title
+
 class VideoGallery(models.Model):
     title = models.CharField(max_length=100)
     video = models.FileField(upload_to='files/videogallery', validators=[validate_video_extension])
+
+    def __str__(self):
+        return self.title
 
 
 class UserProfile(models.Model):
@@ -64,7 +70,7 @@ class Activities(models.Model):
 class Aboutus(models.Model):
     title = models.CharField(max_length=128)
     cover = models.FileField(upload_to='files/aboutus', validators=[validate_file_extension])
-    description = models.TextField(max_length=1024, null=True, blank=True)
+    description = RichTextField(null=True, blank=True)
     short_description = models.TextField(max_length=512, null=True, blank=True)
     image_gallery = models.ManyToManyField(CoverGallery)
     bale = models.CharField(max_length=512, null=True, blank=True)
@@ -75,9 +81,9 @@ class Aboutus(models.Model):
 class Contact(models.Model):
     title = models.CharField(max_length=128)
     cover = models.FileField(upload_to='files/contact', validators=[validate_file_extension])
-    description = models.TextField(max_length=1024, null=True, blank=True)
-    adress = models.CharField(max_length=512, null=True, blank=True)
-    contact_informatoin = models.CharField(max_length=512, null=True, blank=True)
+    description = RichTextField(null=True, blank=True)
+    adress = RichTextField(null=True, blank=True)
+    contact_informatoin = RichTextField(null=True, blank=True)
 
 
 
