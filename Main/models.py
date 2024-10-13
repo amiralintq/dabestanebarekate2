@@ -1,9 +1,7 @@
+import jdatetime
 from ckeditor.fields import RichTextField
 from django.contrib.auth.models import User
 from django_jalali.db import models as jmodels
-import datetime
-import jdatetime
-from jdatetime import datetime
 from django.db import models
 
 
@@ -35,7 +33,7 @@ class CoverGallery(models.Model):
 
 class VideoGallery(models.Model):
     title = models.CharField(max_length=100)
-    video = models.FileField(upload_to='files/videogallery', validators=[validate_video_extension])
+    video = models.FileField(upload_to='files/videogallery', validators=[validate_video_extension], null=True, blank=True)
 
     def __str__(self):
         return self.title
@@ -56,10 +54,11 @@ class Activities(models.Model):
     cover = models.ManyToManyField(CoverGallery)
     video = models.ManyToManyField(VideoGallery)
     content = RichTextField(null=True, blank=True)
-    created_at = jmodels.jDateTimeField(auto_now_add=True)
+    created_at = jmodels.jDateField()
     category = models.ForeignKey('Category', on_delete=models.CASCADE, null=True, blank=True)
     auther = models.ForeignKey(UserProfile, on_delete=models.CASCADE, null=False, blank=False)
     promote = models.BooleanField(default=False)
+    description_category = RichTextField(null=True, blank=True, verbose_name="توضیحات در دسته بندی")
 
     class Meta:
         verbose_name_plural = 'فعالیت ها'
@@ -76,7 +75,8 @@ class Aboutus(models.Model):
     bale = models.CharField(max_length=512, null=True, blank=True)
     sruosh = models.CharField(max_length=512, null=True, blank=True)
     eitaa = models.CharField(max_length=512, null=True, blank=True)
-
+    shaad = models.CharField(max_length=512, null=True, blank=True)
+    description_category = models.CharField(max_length=1000 ,null=True, blank=True)
 
 class Contact(models.Model):
     title = models.CharField(max_length=128)

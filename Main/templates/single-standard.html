@@ -57,7 +57,7 @@ div.desc {
 
                 <div class="gallery">
                     <a target="_blank" href="{{ i.image.url }}">
-                        <img src="{{ i.image.url }}" alt="Cinque Terre" >
+                        <img src="{{ i.image.url }}" alt="Cinque Terre">
                     </a>
                     <div class="desc">{{ i.title }}</div>
                 </div>
@@ -65,8 +65,8 @@ div.desc {
         </div>
         <div style="position:relative; width: 100%; display: inline-block" >
             {% for v in page.video.all %}
-                <video controls >
-                    <source src="{{ v.video.url }}" type="video/mp4">
+                <video style="width: 100%" controls >
+                    <source id="sourcevv" src="{{ v.video.url }}">
                 </video>
             {% endfor %}
         </div>
@@ -74,9 +74,14 @@ div.desc {
         </article> <!-- end entry/article -->
 
 
-
-
     </section> <!-- end s-content -->
+
+    <script >
+    const targetSource = document.getElementById("sourcevv");
+    var sc = targetSource.src.split(".")[1];
+    targetSource.type = "video/"+sc;
+
+    </script>
 
 
 {% endblock content %}

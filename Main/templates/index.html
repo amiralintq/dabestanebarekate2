@@ -15,9 +15,9 @@
                             <div class="entry__background" style="background-image:url('{{ promote_activity.cover.all.first.image.url }}');"></div>
 
                             <div class="entry__content">
-                                <span class="entry__category"><a href="#0">{{ promote_activity.category }}</a></span>
+                                <span class="entry__category"><a href="/category">{{ promote_activity.category }}</a></span>
 
-                                <h1><a href="#0" title="">{{ promote_activity.title }}</a></h1>
+                                <h1><a href="/activityview/{{ promote_activity.id }}" title="">{{ promote_activity.title }}</a></h1>
 
                                 <div class="entry__info">
                                     <a href="#0" class="entry__profile-pic">
@@ -59,10 +59,10 @@
                                 <a href="/category">{{ activity.category }}</a>
                             </div>
 
-                            <h1 class="item-entry__title"><a href="/{{ activity.id }}">{{ activity.title }}</a></h1>
+                            <h1 class="item-entry__title"><a href="/activityview/{{ activity.id }}">{{ activity.title }}</a></h1>
 
                             <div class="item-entry__date">
-                                <a href="/activityview">{{ activity.created_at }}</a>
+                                <a href="/activityview/{{ activity.id }}">{{ activity.created_at }}</a>
                             </div>
                         </div>
                     </div> <!-- item-entry -->

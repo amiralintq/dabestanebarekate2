@@ -11,13 +11,13 @@ admin.site.register(UserProfile, UserProfileAdmin)
 
 class ActivityAdmin(admin.ModelAdmin):
     search_fields = ['title', 'content']
-    list_display = ['title', 'category', 'datee']
+    list_display = ['title', 'category', 'created_at']
 
-    def datee(self, obj):
+    # def datee(self, obj):
+    #
+    #     zaman = obj.created_at.date()
 
-        zaman = obj.created_at.date()
-
-        return format_html(str(zaman).replace("-", "/"))
+        # return format_html(str(zaman).replace("-", "/"))
 
 
 admin.site.register(Activities, ActivityAdmin)

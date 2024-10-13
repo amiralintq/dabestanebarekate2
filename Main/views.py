@@ -1,6 +1,5 @@
-from django.template.context_processors import request
-from django.views.generic import TemplateView
 from django.shortcuts import render
+from django.core.paginator import Paginator
 from .models import *
 
 
@@ -12,18 +11,34 @@ def about(request):
 
 def contact(request):
     contact = Contact.objects.get(id=1)
-    context = {'contact': contact}
+    aboutus = Aboutus.objects.get(id=1)
+    context = {
+        'about': aboutus,
+        'contact': contact
+    }
     return render(request, 'page-contact.html', context)
 
 def category(request):
-    page = Pages.objects.all()
-    context = {'page': page}
+    category = Activities.objects.all()
+    paginator = Paginator(category, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    aboutus = Aboutus.objects.get(id=1)
+    context = {
+        'page_obj': page_obj,
+        'about': aboutus,
+        'category': category,
+               }
     return render(request, 'category.html', context)
 
 
 def activityview(request, id):
     page = Activities.objects.get(id=id)
-    context = {'page': page}
+    aboutus = Aboutus.objects.get(id=1)
+    context = {
+        'about': aboutus,
+        'page': page,
+               }
     return render(request, 'single-standard.html', context)
 
 
@@ -44,16 +59,17 @@ def index(request):
            'title': activity.title,
            'cover': activity.cover.all(),
            'category': activity.category.title,
-           'created_at': activity.created_at.date(),
+           'created_at': activity.created_at,
        })
    promote_data = []
    all_promote_activity = Activities.objects.filter(promote=True)
    for promote_activity in all_promote_activity:
        promote_data.append({
+           'id': promote_activity.id,
            'category': promote_activity.category.title,
            'title': promote_activity.title,
-           'created_at': promote_activity.created_at.date(),
-           'cover': promote_activity.cover ,
+           'created_at': promote_activity.created_at,
+           'cover': promote_activity.cover,
 
        })
 
@@ -65,48 +81,8 @@ def index(request):
    return render(request, 'index.html', context)
 
 
-def category(request):
-
-   activity_data = []
-   all_activity = Activities.objects.all().order_by('-created_at')[:9]
-
-   for activity in all_activity:
-       activity_data.append({
-           'id': activity.id,
-           'title': activity.title,
-           'cover': activity.cover,
-           'category': activity.category.title,
-           'created_at': activity.created_at.date(),
-       })
 
 
-   context = {
-        'activity_data': activity_data,
-    }
-   return render(request, 'category.html', context)
-
-
-
-def activities(request):
-
-   activity_data = []
-   all_activity = Activities.objects.all().order_by('-created_at')[:9]
-
-   for activity in all_activity:
-       activity_data.append({
-           'id': activity.id,
-           'title': activity.title,
-           'cover': activity.cover.url,
-           'category': activity.category.title,
-           'created_at': activity.created_at.date(),
-
-       })
-
-
-   context = {
-        'activity_data': activity_data,
-    }
-   return render(request, 'single-standard.html', context)
 
 
 
