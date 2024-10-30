@@ -1,5 +1,6 @@
 import jdatetime
 from ckeditor.fields import RichTextField
+from django.contrib.admin.actions import delete_selected
 from django.contrib.auth.models import User
 from django_jalali.db import models as jmodels
 from django.db import models
@@ -26,7 +27,7 @@ class Pages(models.Model):
 
 class CoverGallery(models.Model):
     title = models.CharField(max_length=100)
-    image = models.FileField(upload_to='files/covergallery', validators=[validate_file_extension])
+    image = models.FileField(upload_to='files/covergallery', validators=[validate_file_extension], blank=True, null=True)
 
     def __str__(self):
         return self.title
@@ -55,7 +56,7 @@ class Activities(models.Model):
     video = models.ManyToManyField(VideoGallery)
     content = RichTextField(null=True, blank=True)
     created_at = jmodels.jDateField()
-    category = models.ForeignKey('Category', on_delete=models.CASCADE, null=True, blank=True)
+    category = models.ForeignKey('Category', on_delete=models.CASCADE, null=False, blank=False)
     auther = models.ForeignKey(UserProfile, on_delete=models.CASCADE, null=False, blank=False)
     promote = models.BooleanField(default=False)
     description_category = RichTextField(null=True, blank=True, verbose_name="توضیحات در دسته بندی")
@@ -76,7 +77,6 @@ class Aboutus(models.Model):
     sruosh = models.CharField(max_length=512, null=True, blank=True)
     eitaa = models.CharField(max_length=512, null=True, blank=True)
     shaad = models.CharField(max_length=512, null=True, blank=True)
-    description_category = models.CharField(max_length=1000 ,null=True, blank=True)
 
 class Contact(models.Model):
     title = models.CharField(max_length=128)
@@ -88,14 +88,8 @@ class Contact(models.Model):
 
 
 
-
 class Category(models.Model):
     title = models.CharField(max_length=128, null=False, blank=False)
-    cover = models.FileField(upload_to='files/Category_cover/', null=False, blank=False,
-                             validators=[validate_file_extension])
-
-    class Meta:
-        verbose_name_plural = 'دسته بندی ها'
 
     def __str__(self):
         return self.title

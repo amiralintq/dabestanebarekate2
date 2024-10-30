@@ -19,7 +19,7 @@ def contact(request):
     return render(request, 'page-contact.html', context)
 
 def category(request):
-    category = Activities.objects.all()
+    category = Activities.objects.all().order_by('-created_at')
     paginator = Paginator(category, 10)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
@@ -50,14 +50,14 @@ def activityview(request, id):
 def index(request):
 
    activity_data = []
-   all_activity = Activities.objects.all().order_by('-created_at')[:9]
+   all_activity = Activities.objects.all().order_by('-created_at')[:10]
    aboutus = Aboutus.objects.get(id=1)
 
    for activity in all_activity:
        activity_data.append({
            'id': activity.id,
            'title': activity.title,
-           'cover': activity.cover.all(),
+           'cover': activity.cover,
            'category': activity.category.title,
            'created_at': activity.created_at,
        })
