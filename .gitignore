@@ -4,4 +4,4 @@
 /.venv/
 */migrations/
 */migrations/*
-/.idea/jsLibraryMappings.xml
+/.idea

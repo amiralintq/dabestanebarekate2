@@ -4,14 +4,18 @@ from .models import *
 
 
 def about(request):
-    About = Aboutus.objects.get(id=1)
+    if Aboutus.objects.all().exists():
+        About = Aboutus.objects.last()
     context = {'about': About}
     return render(request, 'page-about.html', context)
 
 
 def contact(request):
-    contact = Contact.objects.get(id=1)
-    aboutus = Aboutus.objects.get(id=1)
+    contact = ""
+    if Contact.objects.all().exists():
+        contact = Contact.objects.last()
+    if Aboutus.objects.all().exists():
+        aboutus = Aboutus.objects.last()
     context = {
         'about': aboutus,
         'contact': contact
@@ -23,7 +27,8 @@ def category(request):
     paginator = Paginator(category, 10)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
-    aboutus = Aboutus.objects.get(id=1)
+    if Aboutus.objects.all().exists():
+        aboutus = Aboutus.objects.last()
     context = {
         'page_obj': page_obj,
         'about': aboutus,
@@ -34,7 +39,8 @@ def category(request):
 
 def activityview(request, id):
     page = Activities.objects.get(id=id)
-    aboutus = Aboutus.objects.get(id=1)
+    if Aboutus.objects.all():
+        aboutus = Aboutus.objects.last()
     context = {
         'about': aboutus,
         'page': page,
@@ -48,10 +54,10 @@ def activityview(request, id):
 
 
 def index(request):
-
    activity_data = []
    all_activity = Activities.objects.all().order_by('-created_at')[:10]
-   aboutus = Aboutus.objects.get(id=1)
+   if Aboutus.objects.all():
+       About = Aboutus.objects.last()
 
    for activity in all_activity:
        activity_data.append({
@@ -74,21 +80,11 @@ def index(request):
        })
 
    context = {
-        'about': aboutus,
+        'about': About,
         'activity_data': activity_data,
         'promote_activity_data': promote_data,
     }
    return render(request, 'index.html', context)
-
-
-
-
-
-
-
-
-
-
 
 
 
