@@ -56,6 +56,7 @@ def activityview(request, id):
 def index(request):
    activity_data = []
    all_activity = Activities.objects.all().order_by('-created_at')[:10]
+   About = ""
    if Aboutus.objects.all():
        About = Aboutus.objects.last()
 
