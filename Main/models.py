@@ -72,7 +72,6 @@ class Aboutus(models.Model):
     cover = models.FileField(upload_to='files/aboutus', validators=[validate_file_extension])
     description = RichTextField(null=True, blank=True)
     short_description = models.TextField(max_length=512, null=True, blank=True)
-    image_gallery = models.ManyToManyField(CoverGallery)
     bale = models.CharField(max_length=512, null=True, blank=True)
     sruosh = models.CharField(max_length=512, null=True, blank=True)
     eitaa = models.CharField(max_length=512, null=True, blank=True)
