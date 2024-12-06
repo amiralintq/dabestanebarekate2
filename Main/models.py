@@ -52,12 +52,11 @@ class UserProfile(models.Model):
 
 class Activities(models.Model):
     title = models.CharField(max_length=128)
-    cover = models.ManyToManyField(CoverGallery)
-    video = models.ManyToManyField(VideoGallery)
+    cover = models.ManyToManyField(CoverGallery, null=True, blank=True)
+    video = models.ManyToManyField(VideoGallery, null=True, blank=True)
     content = RichTextField(null=True, blank=True)
     created_at = jmodels.jDateField()
     category = models.ForeignKey('Category', on_delete=models.CASCADE, null=False, blank=False)
-    auther = models.ForeignKey(UserProfile, on_delete=models.CASCADE, null=False, blank=False)
     promote = models.BooleanField(default=False)
     description_category = RichTextField(null=True, blank=True, verbose_name="توضیحات در دسته بندی")
 
