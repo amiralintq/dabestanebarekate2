@@ -8,5 +8,6 @@ urlpatterns = [
     path('about/', about, name='about'),
     path('contact/', contact, name='contact'),
     path('category/', category, name='category'),
+
     path('activityview/<id>', activityview, name='activityview'),
 ]
