@@ -39,7 +39,7 @@ def category(request):
 
 def activityview(request, id):
     page = Activities.objects.get(id=id)
-    if Aboutus.objects.all():
+    if Aboutus.objects.all().exists():
         aboutus = Aboutus.objects.last()
     context = {
         'about': aboutus,
@@ -63,7 +63,7 @@ def index(request):
    activity_data = []
    all_activity = Activities.objects.all().order_by('-created_at')[:10]
    About = ""
-   if Aboutus.objects.all():
+   if Aboutus.objects.all().exists():
        About = Aboutus.objects.last()
 
    for activity in all_activity:
