@@ -32,7 +32,7 @@ ALLOWED_HOSTS = ['*']
 # Application definition
 
 INSTALLED_APPS = [
-    "unfold",  # before django.contrib.admin
+    "unfold",
     "unfold.contrib.filters",  # optional
     'django.contrib.admin',
     'django.contrib.auth',
