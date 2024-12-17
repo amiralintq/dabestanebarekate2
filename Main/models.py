@@ -40,16 +40,6 @@ class VideoGallery(models.Model):
         return self.title
 
 
-class UserProfile(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
-    description = models.TextField(max_length=512, null=True, blank=True)
-
-    class Meta:
-        verbose_name_plural = 'کاربر ها'
-
-    def __str__(self):
-        return self.user.first_name + ' ' + self.user.last_name
-
 class Activities(models.Model):
     title = models.CharField(max_length=128)
     cover = models.ManyToManyField(CoverGallery, null=True, blank=True)
