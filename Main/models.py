@@ -5,7 +5,6 @@ from django.contrib.auth.models import User
 from django_jalali.db import models as jmodels
 from django.db import models
 
-
 def validate_file_extension(value):
     import os
     from django.core.exceptions import ValidationError
@@ -35,6 +34,7 @@ class CoverGallery(models.Model):
 class VideoGallery(models.Model):
     title = models.CharField(max_length=100)
     video = models.FileField(upload_to='files/videogallery', validators=[validate_video_extension], null=True, blank=True)
+    type = models.CharField(max_length=5, null=True, blank=True)
 
     def __str__(self):
         return self.title

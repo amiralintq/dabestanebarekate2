@@ -63,7 +63,7 @@ div.desc {
         <div style="position:relative; width: 100%; display: inline-block" >
             {% for v in page.video.all %}
                 <video style="width: 100%" controls >
-                    <source id="sourcevv" src="{{ v.video.url }}">
+                    <source id="sourcevv" src="{{ v.video.url }}" type="video/{{ v.type }}">
                 </video>
             {% endfor %}
         </div>
@@ -73,12 +73,12 @@ div.desc {
 
     </section> <!-- end s-content -->
 
-    <script >
-    const targetSource = document.getElementById("sourcevv");
-    var sc = targetSource.src.split(".")[1];
-    targetSource.type = "video/"+sc;
-
-    </script>
+{#    <script >#}
+    {#const targetSource = document.getElementById("sourcevv");#}
+    {#var sc = targetSource.src.split(".")[1];#}
+    {#targetSource.type = "video/"+sc;#}
+{##}
+{#    </script>#}
 
 
 {% endblock content %}

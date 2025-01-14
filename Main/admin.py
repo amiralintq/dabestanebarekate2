@@ -1,12 +1,27 @@
 from django.contrib import admin
-from django.utils.html import format_html
+import os
 from .models import *
 
 
 class ActivityAdmin(admin.ModelAdmin):
     search_fields = ['title', 'content']
-    list_display = ['title', 'category', 'created_at']
 
+class VideoAdmin(admin.ModelAdmin):
+    fieldsets = (
+        ('اطلاعات فیلم', {
+            'fields': ("title", "video"),
+            'description': 'فیلم و نام فیلم را وارد کنید'
+        }),
+    )
+    def save_model(self, request, obj, form, change):
+        file_extension = os.path.splitext(obj.video.url)
+        obj.type = str(file_extension[1][-3:])
+        obj.save()
+
+    def get_model_perms(self, *args, **kwargs):
+        perms = admin.ModelAdmin.get_model_perms(self, *args, **kwargs)
+        perms['list_hide'] = True
+        return perms
     # def datee(self, obj):
     #
     #     zaman = obj.created_at.date()
@@ -21,7 +36,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 admin.site.register(Category, CategoryAdmin)
 admin.site.register(CoverGallery)
-admin.site.register(VideoGallery)
+admin.site.register(VideoGallery, VideoAdmin)
 admin.site.register(Contact)
 admin.site.register(Aboutus)
 
