@@ -34,7 +34,7 @@ class CoverGallery(models.Model):
 class VideoGallery(models.Model):
     title = models.CharField(max_length=100)
     video = models.FileField(upload_to='files/videogallery', validators=[validate_video_extension], null=True, blank=True)
-    type = models.CharField(max_length=5, null=True, blank=True)
+    type = models.CharField(max_length=1000, null=True, blank=True)
 
     def __str__(self):
         return self.title
