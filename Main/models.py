@@ -25,15 +25,15 @@ class Pages(models.Model):
     pass
 
 class CoverGallery(models.Model):
-    title = models.CharField(max_length=100)
-    image = models.FileField(upload_to='files/covergallery', validators=[validate_file_extension], blank=True, null=True)
+    title = models.CharField(max_length=100, verbose_name="عنوان عکس")
+    image = models.FileField(upload_to='files/covergallery', validators=[validate_file_extension], blank=True, null=True, verbose_name="عکس را اضافه کنید")
 
     def __str__(self):
         return self.title
 
 class VideoGallery(models.Model):
-    title = models.CharField(max_length=100)
-    video = models.FileField(upload_to='files/videogallery', validators=[validate_video_extension], null=True, blank=True)
+    title = models.CharField(max_length=100, verbose_name="عنوان ویدیو")
+    video = models.FileField(upload_to='files/videogallery', validators=[validate_video_extension], null=True, blank=True, verbose_name='ویدیو را اضافه کنید')
     type = models.CharField(max_length=1000, null=True, blank=True)
 
     def __str__(self):
@@ -41,13 +41,13 @@ class VideoGallery(models.Model):
 
 
 class Activities(models.Model):
-    title = models.CharField(max_length=128)
-    cover = models.ManyToManyField(CoverGallery, null=True, blank=True)
-    video = models.ManyToManyField(VideoGallery, null=True, blank=True)
-    content = RichTextField(null=True, blank=True)
-    created_at = jmodels.jDateField()
+    title = models.CharField(max_length=128, verbose_name="عنوان")
+    cover = models.ManyToManyField(CoverGallery, null=True, blank=True, verbose_name="اضافه کردن عکس ها(اولین عکس اضافه شده به عنوان کاور به کار میرود)")
+    video = models.ManyToManyField(VideoGallery, null=True, blank=True, verbose_name="اضافه کردن ویدیو ها")
+    content = RichTextField(null=True, blank=True, verbose_name="توضیحات فعالیت")
+    created_at = jmodels.jDateField(verbose_name="تاریخ انجام فعالیت")
     category = models.ForeignKey('Category', on_delete=models.CASCADE, null=False, blank=False)
-    promote = models.BooleanField(default=False)
+    promote = models.BooleanField(default=False, verbose_name='ترفیع دادن')
     description_category = RichTextField(null=True, blank=True, verbose_name="توضیحات در دسته بندی")
 
     class Meta:
