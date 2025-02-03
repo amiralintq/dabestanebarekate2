@@ -164,3 +164,8 @@ CKEDITOR_CONFIGS = {
 # media settings
 MEDIA_URL = 'files/'
 MEDIA_ROOT = os.path.join(BASE_DIR, '')
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+
+SITE_ID = 1
