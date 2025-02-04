@@ -22,10 +22,5 @@ class ActivitiesSitemap(Sitemap):
     def items(self):
         return Activities.objects.all().order_by('-created_at')
 
-    def lastmod(self, obj):
-        if obj.created_at:
-            return jdatetime.date.fromgregorian(year=obj.created_at.year, month=obj.created_at.month, day=obj.created_at.day)
-        return now().date()
-
     def location(self, obj):
         return f"/activities/{obj.id}/"
