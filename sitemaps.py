@@ -1,7 +1,8 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 from Main.models import Activities
-
+from django.utils.timezone import now
+import jdatetime
 
 class StaticViewSitemap(Sitemap):
     priority = 0.8
@@ -19,10 +20,12 @@ class ActivitiesSitemap(Sitemap):
     priority = 0.9
 
     def items(self):
-        return Activities.objects.all()
+        return Activities.objects.all().order_by('-created_at')
 
     def lastmod(self, obj):
-        return obj.created_at
+        if obj.created_at:
+            return jdatetime.date.fromgregorian(year=obj.created_at.year, month=obj.created_at.month, day=obj.created_at.day)
+        return now().date()
 
     def location(self, obj):
         return f"/activities/{obj.id}/"
