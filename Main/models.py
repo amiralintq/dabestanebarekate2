@@ -48,7 +48,7 @@ class Activities(models.Model):
     created_at = jmodels.jDateField(verbose_name="تاریخ انجام فعالیت")
     category = models.ForeignKey('Category', on_delete=models.CASCADE, null=False, blank=False)
     promote = models.BooleanField(default=False, verbose_name='ترفیع دادن')
-    description_category = RichTextField(null=True, blank=True, verbose_name="توضیحات در قسمت (همه فهالیتها)")
+    description_category = RichTextField(null=True, blank=True, verbose_name="توضیحات در قسمت (همه فهالیت ها)")
 
     class Meta:
         verbose_name_plural = 'فعالیت ها'
