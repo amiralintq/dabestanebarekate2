@@ -25,7 +25,7 @@ class Pages(models.Model):
     pass
 
 class CoverGallery(models.Model):
-    title = models.CharField(max_length=100, verbose_name="عنوان عکس")
+    title = models.CharField(max_length=100, verbose_name="عنوان عکس", null=True, blank=True )
     image = models.FileField(upload_to='files/covergallery', validators=[validate_file_extension], blank=True, null=True, verbose_name="عکس را اضافه کنید")
 
     def __str__(self):
